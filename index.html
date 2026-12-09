@@ -146,7 +146,7 @@
       }).join(",");
       var query = "Observation?patient=" + encodeURIComponent(patientId)
         + "&code=" + encodeURIComponent(codeSearch)
-        + "&_count=100";
+        + "&_count=100&_sort=-date";
       return client.request(query).then(function (bundle) {
         return ((bundle && bundle.entry) || [])
           .map(function (entry) { return entry && entry.resource; })
